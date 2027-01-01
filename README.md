@@ -16,7 +16,7 @@
 | Permission map | Identity-to-role relationships in interactive workbench |
 | Cloud collectors | Read-only raw IAM snapshots via AWS CLI, Azure CLI, Google Cloud CLI (requires user-configured authorization) |
 | Portability | Browser PWA, Node CLI, Docker container; desktop and mobile browsers |
-| Internationalization | 11 navigation languages, Arabic RTL, light/dark theme |
+| Internationalization | 11 navigation and core control languages, Arabic RTL, light/dark theme |
 
 ## Quick start
 Requires Node.js 22+ for CLI and tests, Python 3 for local static server.

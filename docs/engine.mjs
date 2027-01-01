@@ -6,7 +6,17 @@ export const seed = { identities:[
 {id:"omar",provider:"GCP",kind:"Human",mfa:true,active:true,roles:["writer"]}],
 roles:{reader:[{effect:"Allow",action:"storage:read",resource:"*"}],writer:[{effect:"Allow",action:"storage:write",resource:"project/*"},{effect:"Deny",action:"storage:write",resource:"project/private/*"}],admin:[{effect:"Allow",action:"*",resource:"*"}]},requests:[],audit:[]};
 export function fresh(){return structuredClone(seed)}
-function matches(pattern,value){return new RegExp("^"+pattern.split("*").map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join(".*")+"$").test(value)}
+function matches(pattern,value){
+  let p=0,v=0,star=-1,retry=0;
+  while(v<value.length){
+    if(p<pattern.length&&pattern[p]!=="*"&&pattern[p]===value[v]){p++;v++}
+    else if(pattern[p]==="*"){star=p++;retry=v}
+    else if(star>=0){p=star+1;v=++retry}
+    else return false;
+  }
+  while(pattern[p]==="*")p++;
+  return p===pattern.length;
+}
 export function evaluate(state,id,action,resource,now=Date.now()){
 const user=state.identities.find(x=>x.id===id);
 if(!user?.active)return {allowed:false,reason:"Unknown or inactive identity",matched:[]};
