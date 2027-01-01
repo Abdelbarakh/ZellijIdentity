@@ -27,8 +27,8 @@ Windows: EXE؛ macOS (Intel وApple Silicon): DMG؛ Linux: AppImage؛ Android: A
 
 ```bash
 npm test
-node cli.mjs scan
-node cli.mjs simulate omar storage:write project/private/payroll
+node cli.mjs scan --inventory docs/example-inventory.json
+node cli.mjs simulate omar storage:write project/private/payroll --inventory docs/example-inventory.json
 npm start
 ```
 
@@ -36,7 +36,7 @@ http://localhost:8080
 
 ## حالة التطوير والقيود
 
-تجمع موصلات السحابة بيانات خام للقراءة فقط. لا توجد تسوية تلقائية لبيانات المزودين أو منح أذونات فعلية أو مصادقة إنتاجية. حزم سطح المكتب غير موقعة، وAndroid موقّع بمفتاح التصحيح.
+تُحفظ تغييرات مساحة العمل محلياً بعد الضغط على تطبيق. يمكن إنشاء سياسة قراءة محدودة لـ AWS S3 وتطبيقها عبر CLI مصادق عليه. جمع بيانات Azure وGCP للقراءة فقط؛ لا توجد مصادقة إنتاجية أو تسوية تلقائية. حزم سطح المكتب غير موقعة، وAndroid موقّع بمفتاح التصحيح. [AWS apply](../../README.md#authenticated-aws-apply).
 
 ## الترخيص
 

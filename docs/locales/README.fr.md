@@ -25,8 +25,8 @@ Windows : EXE ; macOS Intel/Apple Silicon : DMG ; Linux : AppImage ; Android : A
 
 ```bash
 npm test
-node cli.mjs scan
-node cli.mjs simulate omar storage:write project/private/payroll
+node cli.mjs scan --inventory docs/example-inventory.json
+node cli.mjs simulate omar storage:write project/private/payroll --inventory docs/example-inventory.json
 npm start
 ```
 
@@ -34,7 +34,7 @@ http://localhost:8080
 
 ## État et limites
 
-Les connecteurs collectent des données brutes en lecture seule. Pas de normalisation automatique, d’octroi réel ni d’authentification de production. Les paquets desktop ne sont pas signés ; Android utilise une signature de débogage.
+Les modifications sont enregistrées localement après application. Une politique de lecture AWS S3 limitée peut être appliquée via la CLI authentifiée. Azure et GCP restent en lecture seule ; pas de normalisation automatique ni d’authentification de production. Les paquets desktop ne sont pas signés ; Android utilise une signature de débogage. [AWS apply](../../README.md#authenticated-aws-apply).
 
 ## Licence
 

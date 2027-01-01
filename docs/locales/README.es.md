@@ -25,8 +25,8 @@ Windows: EXE; macOS Intel/Apple Silicon: DMG; Linux: AppImage; Android: APK de d
 
 ```bash
 npm test
-node cli.mjs scan
-node cli.mjs simulate omar storage:write project/private/payroll
+node cli.mjs scan --inventory docs/example-inventory.json
+node cli.mjs simulate omar storage:write project/private/payroll --inventory docs/example-inventory.json
 npm start
 ```
 
@@ -34,7 +34,7 @@ http://localhost:8080
 
 ## Estado y límites
 
-Los conectores recopilan datos brutos en modo de solo lectura. No existe normalización automática, concesión real ni autenticación de producción. Los paquetes de escritorio no están firmados; Android usa firma de depuración.
+Los cambios se guardan localmente al pulsar Aplicar. La CLI autenticada permite aplicar una política de lectura limitada de AWS S3. Azure y GCP siguen siendo de solo lectura; no hay normalización automática ni autenticación de producción. Los paquetes de escritorio no están firmados; Android usa firma de depuración. [AWS apply](../../README.md#authenticated-aws-apply).
 
 ## Licencia
 

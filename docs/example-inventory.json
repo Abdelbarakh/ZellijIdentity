@@ -1,0 +1,82 @@
+{
+  "identities": [
+    {
+      "id": "alice",
+      "provider": "AWS",
+      "kind": "Human",
+      "mfa": true,
+      "active": true,
+      "roles": [
+        "reader"
+      ]
+    },
+    {
+      "id": "build-bot",
+      "provider": "AWS",
+      "kind": "Service",
+      "mfa": false,
+      "active": true,
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "id": "maria",
+      "provider": "Azure",
+      "kind": "Human",
+      "mfa": false,
+      "active": true,
+      "roles": [
+        "reader"
+      ]
+    },
+    {
+      "id": "retired-ci",
+      "provider": "GCP",
+      "kind": "Service",
+      "mfa": false,
+      "active": false,
+      "roles": [
+        "writer"
+      ]
+    },
+    {
+      "id": "omar",
+      "provider": "GCP",
+      "kind": "Human",
+      "mfa": true,
+      "active": true,
+      "roles": [
+        "writer"
+      ]
+    }
+  ],
+  "roles": {
+    "reader": [
+      {
+        "effect": "Allow",
+        "action": "storage:read",
+        "resource": "*"
+      }
+    ],
+    "writer": [
+      {
+        "effect": "Allow",
+        "action": "storage:write",
+        "resource": "project/*"
+      },
+      {
+        "effect": "Deny",
+        "action": "storage:write",
+        "resource": "project/private/*"
+      }
+    ],
+    "admin": [
+      {
+        "effect": "Allow",
+        "action": "*",
+        "resource": "*"
+      }
+    ]
+  }
+}

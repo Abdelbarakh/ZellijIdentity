@@ -1,6 +1,6 @@
 {
   "name": "zellij-identity",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "check": "node --check docs/app.mjs && node --check docs/engine.mjs && node --check cli.mjs",
+    "check": "node --check docs/app.mjs && node --check docs/engine.mjs && node --check cli.mjs && node --check docs/workspace.mjs && node --check docs/cloud-plan.mjs && node --check connectors/aws-apply.mjs",
     "start": "python3 -m http.server 8080 --directory docs"
   },
   "bin": {
@@ -20,6 +20,9 @@
     "docs/engine.mjs",
     "README.md",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "docs/workspace.mjs",
+    "docs/cloud-plan.mjs",
+    "connectors/aws-apply.mjs"
   ]
 }

@@ -25,8 +25,8 @@ Windows: EXE; macOS (Intel/Apple Silicon): DMG; Linux: AppImage; Android: Entwic
 
 ```bash
 npm test
-node cli.mjs scan
-node cli.mjs simulate omar storage:write project/private/payroll
+node cli.mjs scan --inventory docs/example-inventory.json
+node cli.mjs simulate omar storage:write project/private/payroll --inventory docs/example-inventory.json
 npm start
 ```
 
@@ -34,7 +34,7 @@ http://localhost:8080
 
 ## Entwicklungsstand und Grenzen
 
-Die Cloud-Konnektoren erfassen Rohdaten nur lesend. Es gibt keine automatische Normalisierung, echte Cloud-Freigabe oder Produktionsauthentifizierung. Desktop-Pakete sind unsigniert; Android ist debug-signiert.
+Änderungen werden nach Anwenden lokal gespeichert. Eine begrenzte AWS-S3-Leserichtlinie kann über die authentifizierte CLI angewendet werden. Azure und GCP bleiben nur lesend; keine automatische Normalisierung oder Produktionsauthentifizierung. Desktop-Pakete sind unsigniert; Android ist debug-signiert. [AWS apply](../../README.md#authenticated-aws-apply).
 
 ## Lizenz
 

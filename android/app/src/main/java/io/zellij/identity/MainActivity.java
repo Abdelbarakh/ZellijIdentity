@@ -58,7 +58,8 @@ public class MainActivity extends Activity {
                 chooser=callback;
                 Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("application/json");
+                i.setType("*/*");
+                i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/json","text/plain","application/octet-stream"});
                 try{startActivityForResult(i,10);return true;}catch(Exception e){chooser=null;callback.onReceiveValue(null);return false;}
             }
         });
@@ -67,6 +68,10 @@ public class MainActivity extends Activity {
     private WebResourceResponse error(int code,String reason){return new WebResourceResponse("text/plain","UTF-8",code,reason,Collections.emptyMap(),new ByteArrayInputStream(reason.getBytes(StandardCharsets.UTF_8)));}
     public final class ExportBridge {
         @JavascriptInterface public void saveJson(String payload) {
+            saveNamedJson("iam-inventory.json",payload);
+        }
+        @JavascriptInterface public void saveNamedJson(String name,String payload) {
+            if(!"iam-inventory.json".equals(name)&&!"aws-plan.json".equals(name))return;
             if(payload==null||payload.length()>1000000)return;
             runOnUiThread(()->{
                 if(web.getUrl()==null||!trusted(Uri.parse(web.getUrl())))return;
@@ -74,7 +79,7 @@ public class MainActivity extends Activity {
                 Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType("application/json");
-                i.putExtra(Intent.EXTRA_TITLE,"iam-inventory.json");
+                i.putExtra(Intent.EXTRA_TITLE,name);
                 try{startActivityForResult(i,11);}catch(Exception e){pendingExport=null;}
             });
         }
@@ -83,7 +88,7 @@ public class MainActivity extends Activity {
         super.onActivityResult(request,result,data);
         if(request==10&&chooser!=null){chooser.onReceiveValue(result==RESULT_OK&&data!=null&&data.getData()!=null?new Uri[]{data.getData()}:null);chooser=null;}
         if(request==11){String payload=pendingExport;pendingExport=null;if(result==RESULT_OK&&data!=null&&data.getData()!=null&&payload!=null){
-            try(OutputStream out=getContentResolver().openOutputStream(data.getData())){if(out==null)throw new IOException();out.write(payload.getBytes(StandardCharsets.UTF_8));Toast.makeText(this,"Inventory exported",Toast.LENGTH_SHORT).show();}
+            try(OutputStream out=getContentResolver().openOutputStream(data.getData())){if(out==null)throw new IOException();out.write(payload.getBytes(StandardCharsets.UTF_8));Toast.makeText(this,"JSON exported",Toast.LENGTH_SHORT).show();}
             catch(IOException e){Toast.makeText(this,"Export failed",Toast.LENGTH_SHORT).show();}
         }}
     }

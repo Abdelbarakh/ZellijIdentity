@@ -25,8 +25,8 @@ Windows: EXE, macOS (Intel/Apple Silicon): DMG, Linux: AppImage, Android: 개발
 
 ```bash
 npm test
-node cli.mjs scan
-node cli.mjs simulate omar storage:write project/private/payroll
+node cli.mjs scan --inventory docs/example-inventory.json
+node cli.mjs simulate omar storage:write project/private/payroll --inventory docs/example-inventory.json
 npm start
 ```
 
@@ -34,7 +34,7 @@ http://localhost:8080
 
 ## 개발 상태와 제한
 
-클라우드 연결기는 원시 데이터를 읽기 전용으로 수집합니다. 자동 정규화, 실제 권한 부여, 프로덕션 인증은 지원하지 않습니다. 데스크톱은 서명되지 않았으며 Android는 디버그 서명을 사용합니다.
+적용 후 작업 공간 변경 사항이 기기에 저장됩니다. 인증된 CLI로 제한된 AWS S3 읽기 정책을 적용할 수 있습니다. Azure와 GCP는 읽기 전용이며 자동 정규화 및 프로덕션 인증은 지원하지 않습니다. 데스크톱은 서명되지 않았으며 Android는 디버그 서명을 사용합니다. [AWS apply](../../README.md#authenticated-aws-apply).
 
 ## 라이선스
 

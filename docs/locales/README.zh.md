@@ -25,8 +25,8 @@ Windows：EXE；macOS（Intel/Apple Silicon）：DMG；Linux：AppImage；Androi
 
 ```bash
 npm test
-node cli.mjs scan
-node cli.mjs simulate omar storage:write project/private/payroll
+node cli.mjs scan --inventory docs/example-inventory.json
+node cli.mjs simulate omar storage:write project/private/payroll --inventory docs/example-inventory.json
 npm start
 ```
 
@@ -34,7 +34,7 @@ http://localhost:8080
 
 ## 开发状态与限制
 
-云连接器只读采集原始数据。不支持自动标准化、真实云授权或生产身份验证。桌面安装包未签名，Android 使用调试签名。
+应用后，工作区更改保存在本机。通过已认证的 CLI 可应用受限的 AWS S3 读取策略。Azure 和 GCP 仍为只读；不支持自动标准化或生产身份验证。桌面安装包未签名，Android 使用调试签名。 [AWS apply](../../README.md#authenticated-aws-apply).
 
 ## 许可证
 

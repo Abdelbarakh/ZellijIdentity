@@ -25,8 +25,8 @@ Windows: EXE、macOS (Intel/Apple Silicon): DMG、Linux: AppImage、Android: 開
 
 ```bash
 npm test
-node cli.mjs scan
-node cli.mjs simulate omar storage:write project/private/payroll
+node cli.mjs scan --inventory docs/example-inventory.json
+node cli.mjs simulate omar storage:write project/private/payroll --inventory docs/example-inventory.json
 npm start
 ```
 
@@ -34,7 +34,7 @@ http://localhost:8080
 
 ## 開発状況と制約
 
-クラウドコネクタは読み取り専用で生データを収集します。自動標準化、実際の権限付与、本番認証は未対応です。デスクトップは未署名、Android はデバッグ署名です。
+適用後、変更は端末内に保存されます。認証済み CLI で限定的な AWS S3 読み取りポリシーを適用できます。Azure と GCP は読み取り専用で、自動標準化と本番認証は未対応です。デスクトップは未署名、Android はデバッグ署名です。 [AWS apply](../../README.md#authenticated-aws-apply).
 
 ## ライセンス
 

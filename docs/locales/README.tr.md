@@ -25,8 +25,8 @@ Windows: EXE; macOS (Intel/Apple Silicon): DMG; Linux: AppImage; Android: geliş
 
 ```bash
 npm test
-node cli.mjs scan
-node cli.mjs simulate omar storage:write project/private/payroll
+node cli.mjs scan --inventory docs/example-inventory.json
+node cli.mjs simulate omar storage:write project/private/payroll --inventory docs/example-inventory.json
 npm start
 ```
 
@@ -34,7 +34,7 @@ http://localhost:8080
 
 ## Geliştirme durumu ve sınırlar
 
-Bulut bağlayıcıları ham verileri salt okunur olarak toplar. Otomatik normalizasyon, gerçek izin verme veya üretim kimlik doğrulaması yoktur. Masaüstü paketleri imzasız, Android hata ayıklama imzalıdır.
+Uygula seçildikten sonra değişiklikler cihazda saklanır. Kimliği doğrulanmış CLI ile sınırlı AWS S3 okuma politikası uygulanabilir. Azure ve GCP salt okunur; otomatik normalizasyon ve üretim kimlik doğrulaması yoktur. Masaüstü paketleri imzasız, Android hata ayıklama imzalıdır. [AWS apply](../../README.md#authenticated-aws-apply).
 
 ## Lisans
 

@@ -74,11 +74,11 @@ jobs:
       - uses: android-actions/setup-android@v4
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: gradle -p android :app:assembleDebug
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk ZellijIdentity-0.2.0-android-debug.apk
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk ZellijIdentity-0.3.0-android-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: ZellijIdentity-android
-          path: ZellijIdentity-0.2.0-android-debug.apk
+          path: ZellijIdentity-0.3.0-android-debug.apk
           if-no-files-found: error
   cli-web:
     needs: verify
@@ -91,7 +91,7 @@ jobs:
       - run: |
           mkdir -p dist
           npm pack --pack-destination dist
-          zip -r dist/ZellijIdentity-0.2.0-web.zip docs LICENSE NOTICE -x 'docs/*.md' 'docs/locales/*'
+          zip -r dist/ZellijIdentity-0.3.0-web.zip docs LICENSE NOTICE -x 'docs/*.md' 'docs/locales/*'
       - uses: actions/upload-artifact@v4
         with:
           name: ZellijIdentity-cli-web

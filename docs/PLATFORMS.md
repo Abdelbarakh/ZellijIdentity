@@ -1,4 +1,4 @@
-# Platform editions · 0.2.0
+# Platform editions · 0.3.0
 
 | Edition | Format | Build method |
 |---|---|---|
@@ -30,9 +30,9 @@ Android Studio can open the android directory. The output is a debug-signed APK 
 ## CLI
 ```bash
 npm pack
-npm install -g ./zellij-identity-0.2.0.tgz
-zellij-identity scan
-zellij-identity simulate omar storage:write project/private/payroll
+npm install -g ./zellij-identity-0.3.0.tgz
+zellij-identity scan --inventory example-inventory.json
+zellij-identity simulate omar storage:write project/private/payroll --inventory example-inventory.json
 ```
 No bundled Node runtime. Exit code 2 is a denied decision, not a crash.
 
@@ -40,4 +40,4 @@ No bundled Node runtime. Exit code 2 is a denied decision, not a crash.
 [Open ZellijIdentity](https://abdelbarakh.github.io/ZellijIdentity/). To run a downloaded ZIP locally, extract it and serve its docs directory via `python -m http.server 8080 --directory docs`; do not open index.html via file://.
 
 ## Scope
-All editions share the same educational IAM engine. Native wrappers are not a production identity provider, and cloud collectors remain separate CLI tools. Build and device-level validation should be checked in Actions; not all device/OS combinations have been tested.
+All editions share a local IAM engine and persist workspace changes. Native wrappers are not a production identity provider; authenticated AWS apply and read-only cloud collection run separately through the CLI. Obtain example-inventory.json from the repository docs directory. Build and device-level validation should be checked in Actions; not all device/OS combinations have been tested.

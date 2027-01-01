@@ -25,8 +25,8 @@ Windows: EXE; macOS (Intel/Apple Silicon): DMG; Linux: AppImage; Android: वि
 
 ```bash
 npm test
-node cli.mjs scan
-node cli.mjs simulate omar storage:write project/private/payroll
+node cli.mjs scan --inventory docs/example-inventory.json
+node cli.mjs simulate omar storage:write project/private/payroll --inventory docs/example-inventory.json
 npm start
 ```
 
@@ -34,7 +34,7 @@ http://localhost:8080
 
 ## विकास स्थिति और सीमाएँ
 
-क्लाउड कनेक्टर केवल पढ़ने के लिए कच्चा डेटा इकट्ठा करते हैं। स्वचालित मानकीकरण, वास्तविक अनुमतियाँ या उत्पादन प्रमाणीकरण उपलब्ध नहीं हैं। डेस्कटॉप पैकेज असाइनित हैं; Android डिबग हस्ताक्षरित है।
+लागू करने के बाद कार्यक्षेत्र स्थानीय रूप से सहेजा जाता है। प्रमाणित CLI से सीमित AWS S3 रीड नीति लागू की जा सकती है। Azure और GCP केवल पढ़ने के लिए हैं; स्वचालित मानकीकरण या उत्पादन प्रमाणीकरण नहीं है। डेस्कटॉप पैकेज असाइनित हैं; Android डिबग हस्ताक्षरित है। [AWS apply](../../README.md#authenticated-aws-apply).
 
 ## लाइसेंस
 

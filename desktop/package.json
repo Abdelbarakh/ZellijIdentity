@@ -1,6 +1,6 @@
 {
   "name": "zellij-identity-desktop",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Offline IAM security workbench",
   "author": "Abdelbarakh",
   "license": "Apache-2.0",
