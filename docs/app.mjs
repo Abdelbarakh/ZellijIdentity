@@ -29,7 +29,7 @@ if($("sim"))$("sim").onsubmit=e=>{e.preventDefault();const r=evaluate(state,$("i
 if($("request"))$("request").onsubmit=e=>{e.preventDefault();try{requestAccess(state,$("identity").value,$("role").value,Number($("minutes").value),$("reason").value);render()}catch(err){$("message").textContent=err.message}};
 document.querySelectorAll("[data-decision]").forEach(b=>b.onclick=()=>{try{b.dataset.decision==="revoke"?revoke(state,b.dataset.id,"lab-reviewer"):decide(state,b.dataset.id,"lab-reviewer",b.dataset.decision==="approve");render()}catch(err){$("message").textContent=err.message}});
 if($("import"))$("import").onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>1000000)throw Error("File must be under 1 MB");state=validate(JSON.parse(await f.text()));render()}catch(err){$("message").textContent=err.message}};
-if($("export"))$("export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({identities:state.identities,roles:state.roles},null,2)],{type:"application/json"}));a.download="iam-inventory.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+if($("export"))$("export").onclick=()=>{const payload=JSON.stringify({identities:state.identities,roles:state.roles},null,2);if(window.ZellijAndroid?.saveJson){window.ZellijAndroid.saveJson(payload);return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([payload],{type:"application/json"}));a.download="iam-inventory.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 if($("reset"))$("reset").onclick=()=>{state=fresh();render()};
 }
-render();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();if(!window.ZellijAndroid && "serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});

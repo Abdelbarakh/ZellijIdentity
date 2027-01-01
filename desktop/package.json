@@ -1,0 +1,28 @@
+{
+  "name": "zellij-identity-desktop",
+  "version": "0.2.0",
+  "description": "Offline IAM security workbench",
+  "author": "Abdelbarakh",
+  "license": "Apache-2.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "prepare:web": "node prepare.cjs",
+    "start": "npm run prepare:web && electron .",
+    "build": "npm run prepare:web && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.zellij.identity",
+    "productName": "ZellijIdentity",
+    "artifactName": "ZellijIdentity-${version}-${os}-${arch}.${ext}",
+    "directories": { "output": "dist" },
+    "files": ["main.cjs", "web/**/*", "LICENSE", "NOTICE", "package.json"],
+    "win": {"target": ["nsis"], "signAndEditExecutable": false},
+    "mac": {"target": ["dmg"], "identity": null, "category": "public.app-category.developer-tools"},
+    "linux": {"target": ["AppImage"], "category": "Development"}
+  }
+}

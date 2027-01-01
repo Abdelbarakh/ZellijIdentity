@@ -3,8 +3,10 @@
   <h1>ZellijIdentity</h1>
   <p><strong>Trust is a decision.</strong><br>Identity security engineering workbench</p>
   <a href="https://abdelbarakh.github.io/ZellijIdentity/">Open workbench</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="docs/CASE_STUDY.md">Case study</a> · <a href="SECURITY.md">Security</a>
-  <p><img src="https://github.com/Abdelbarakh/ZellijIdentity/actions/workflows/quality.yml/badge.svg" alt="Engineering quality workflow"/> <img src="https://img.shields.io/badge/license-MIT-437555" alt="MIT license"/></p>
+  <p><img src="https://github.com/Abdelbarakh/ZellijIdentity/actions/workflows/quality.yml/badge.svg" alt="Engineering quality workflow"/> <img src="https://img.shields.io/badge/license-Apache--2.0-437555" alt="Apache-2.0 license"/></p>
 </div>
+
+**Languages:** English · [Deutsch](docs/locales/README.de.md) · [العربية](docs/locales/README.ar.md) · [Français](docs/locales/README.fr.md) · [Español](docs/locales/README.es.md) · [Português](docs/locales/README.pt.md) · [中文](docs/locales/README.zh.md) · [日本語](docs/locales/README.ja.md) · [한국어](docs/locales/README.ko.md) · [हिन्दी](docs/locales/README.hi.md) · [Türkçe](docs/locales/README.tr.md)
 
 ## What works
 | Capability | Implementation |
@@ -15,7 +17,7 @@
 | JIT lab | Request, approve, deny, expire, revoke; session audit |
 | Permission map | Identity-to-role relationships in interactive workbench |
 | Cloud collectors | Read-only raw IAM snapshots via AWS CLI, Azure CLI, Google Cloud CLI (requires user-configured authorization) |
-| Portability | Browser PWA, Node CLI, Docker container; desktop and mobile browsers |
+| Portability | Browser PWA, Node CLI, Docker container, Electron desktop and Android wrapper source |
 | Internationalization | 11 navigation and core control languages, Arabic RTL, light/dark theme |
 
 ## Quick start
@@ -37,13 +39,20 @@ python connectors/collect.py gcp --project YOUR_PROJECT --output /tmp/gcp-iam.js
 ```
 These are raw provider reports, not the normalized import format. No provider account has been connected or tested. Example normalized inventory: `node cli.mjs inventory`.
 
-## Platform support
-| Platform | Method |
+## Platform editions
+
+| Edition | Distribution |
 |---|---|
-| Linux, Windows, macOS | Browser/PWA and Node CLI |
-| Android, iOS | Responsive browser; add to home screen where supported |
-| Docker | Static workbench container |
-No separately compiled mobile or desktop binaries. Offline PWA requires first online visit.
+| Windows x64 | NSIS installer (.exe) |
+| macOS Intel / Apple Silicon | Disk image (.dmg) |
+| Linux x64 | AppImage |
+| Android | Development APK |
+| Web / iOS | Browser and installable PWA |
+| CLI | Node.js package (.tgz) |
+
+[Releases](https://github.com/Abdelbarakh/ZellijIdentity/releases) · [Platform build status](https://github.com/Abdelbarakh/ZellijIdentity/actions/workflows/distribution.yml) · [Installation and limitations](docs/PLATFORMS.md).
+
+Desktop and Android installers require a successful CI build before download. Desktop packages are unsigned; Android APK is debug-signed. iOS remains PWA only.
 
 ## Engineering
 - HTML/CSS, ES modules, Node.js built-in test runner, Python stdlib
@@ -53,4 +62,4 @@ No separately compiled mobile or desktop binaries. Offline PWA requires first on
 - [Case study and limitations](docs/CASE_STUDY.md)
 
 ## License
-MIT. This is a sandbox and policy analysis teaching tool, not a production IAM enforcement service.
+Apache License 2.0. This is a sandbox and policy analysis teaching tool, not a production IAM enforcement service.

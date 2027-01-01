@@ -6,3 +6,11 @@ snapshots/
 node_modules/
 __pycache__/
 .DS_Store
+desktop/web/
+desktop/dist/
+desktop/LICENSE
+desktop/NOTICE
+android/.gradle/
+android/app/build/
+android/app/src/main/assets/
+android/local.properties
