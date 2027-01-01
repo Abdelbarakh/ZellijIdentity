@@ -1,0 +1,12 @@
+export const labels={
+en:["Trust is a decision.","Explore effective access, investigate privilege risks and review temporary grants.","Sandbox inventory","Local data • no cloud credentials","Overview","Identities","Risk findings","Policy simulator","Access requests","Audit","Architecture"],
+de:["Vertrauen ist eine Entscheidung.","Effektive Zugriffe analysieren, Berechtigungsrisiken erkennen und temporäre Freigaben prüfen.","Sandbox-Bestand","Lokale Daten • keine Cloud-Zugangsdaten","Übersicht","Identitäten","Risiken","Richtliniensimulator","Zugriffsanträge","Audit","Architektur"],
+ar:["الثقة قرار.","حلّل الصلاحيات الفعلية واكتشف المخاطر وراجع منح الوصول المؤقت.","بيئة تجريبية","بيانات محلية • دون بيانات اعتماد سحابية","نظرة عامة","الهويات","المخاطر","محاكي السياسات","طلبات الوصول","التدقيق","البنية"],
+fr:["La confiance est une décision.","Analysez les accès effectifs, les risques et les autorisations temporaires.","Inventaire de test","Données locales • sans identifiants cloud","Vue générale","Identités","Risques","Simulateur","Demandes d'accès","Audit","Architecture"],
+es:["La confianza es una decisión.","Analiza los accesos efectivos, riesgos y permisos temporales.","Inventario de prueba","Datos locales • sin credenciales cloud","Resumen","Identidades","Riesgos","Simulador","Solicitudes","Auditoría","Arquitectura"],
+pt:["A confiança é uma decisão.","Analise acessos efetivos, riscos e permissões temporárias.","Inventário de teste","Dados locais • sem credenciais cloud","Visão geral","Identidades","Riscos","Simulador","Solicitações","Auditoria","Arquitetura"],
+zh:["信任是一项决策。","分析有效权限、识别风险并审核临时授权。","沙盒清单","本地数据 · 无云凭据","概览","身份","风险","策略模拟","访问申请","审计","架构"],
+ja:["信頼は判断から。","有効なアクセス権を分析し、リスクと一時的な権限を確認します。","サンドボックス","ローカルデータ・クラウド認証情報不要","概要","ID","リスク","ポリシーシミュレーター","アクセス申請","監査","アーキテクチャ"],
+ko:["신뢰는 결정입니다.","유효 권한을 분석하고 위험 및 임시 권한을 검토합니다.","샌드박스 인벤토리","로컬 데이터 · 클라우드 인증 정보 없음","개요","ID","위험","정책 시뮬레이터","접근 요청","감사","아키텍처"],
+hi:["विश्वास एक निर्णय है।","प्रभावी पहुँच, अनुमति जोखिम और अस्थायी अनुदान की समीक्षा करें।","सैंडबॉक्स सूची","स्थानीय डेटा • क्लाउड क्रेडेंशियल नहीं","अवलोकन","पहचान","जोखिम","नीति सिम्युलेटर","पहुँच अनुरोध","ऑडिट","वास्तुकला"],
+tr:["Güven bir karardır.","Etkin erişimi, yetki risklerini ve geçici izinleri inceleyin.","Deneme envanteri","Yerel veri • bulut kimlik bilgisi yok","Genel bakış","Kimlikler","Riskler","Politika simülatörü","Erişim talepleri","Denetim","Mimari"]};

@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {fresh,evaluate,scan,requestAccess,decide,revoke,validate} from "../docs/engine.mjs";
+test("matching allow",()=>assert.equal(evaluate(fresh(),"alice","storage:read","file").allowed,true));
+test("default deny",()=>assert.equal(evaluate(fresh(),"alice","storage:write","file").allowed,false));
+test("explicit deny overrides allow",()=>assert.equal(evaluate(fresh(),"omar","storage:write","project/private/a").reason,"Explicit deny"));
+test("inactive and unknown deny",()=>{for(const id of ["retired-ci","missing"])assert.equal(evaluate(fresh(),id,"storage:write","project/a").allowed,false)});
+test("scanner derives findings",()=>assert.deepEqual(scan(fresh()).map(f=>f.severity),["Critical","High","High"]));
+test("temporary grant expires",()=>{const s=fresh(),id=requestAccess(s,"alice","writer",1,"maintenance");decide(s,id,"lab-reviewer",true,1000);assert.equal(evaluate(s,"alice","storage:write","project/a",1001).allowed,true);assert.equal(evaluate(s,"alice","storage:write","project/a",61000).allowed,false)});
+test("revocation removes grant",()=>{const s=fresh(),id=requestAccess(s,"alice","writer",1,"maintenance");decide(s,id,"lab-reviewer",true);revoke(s,id,"lab-reviewer");assert.equal(evaluate(s,"alice","storage:write","project/a").allowed,false);assert.equal(s.audit.length,3)});
+test("review requires reviewer and pending status",()=>{const s=fresh(),id=requestAccess(s,"alice","writer",1,"maintenance");assert.throws(()=>decide(s,id,"alice",true));decide(s,id,"lab-reviewer",false);assert.throws(()=>decide(s,id,"lab-reviewer",true))});
+test("request validation",()=>{const s=fresh();for(const min of [0,121,1.2])assert.throws(()=>requestAccess(s,"alice","writer",min,"why"));assert.throws(()=>requestAccess(s,"alice","writer",1," "));assert.throws(()=>requestAccess(s,"retired-ci","writer",1,"why"))});
+test("normalized import rejects invalid identities",()=>{const s=fresh();s.identities[0].roles=["unknown"];assert.throws(()=>validate(s))});
+test("import never imports grants",()=>{const s=fresh();s.requests=[{status:"approved"}];assert.equal(validate(s).requests.length,0)});
+test("resource glob escapes regex",()=>{const s=fresh();s.roles.reader=[{effect:"Allow",action:"read",resource:"a.b"}];assert.equal(evaluate(s,"alice","read","axb").allowed,false);assert.equal(evaluate(s,"alice","read","a.b").allowed,true)});

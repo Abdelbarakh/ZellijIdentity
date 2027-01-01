@@ -1,0 +1,1 @@
+{"name":"zellij-identity","version":"0.1.0","private":true,"type":"module","license":"MIT","engines":{"node":">=22"},"scripts":{"test":"node --test","check":"node --check docs/app.mjs && node --check docs/engine.mjs && node --check cli.mjs","start":"python3 -m http.server 8080 --directory docs"},"bin":{"zellij-identity":"./cli.mjs"}}
