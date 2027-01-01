@@ -10,7 +10,7 @@
 | Android 8+ | Debug APK | Native Java WebView, JDK 17, Gradle 8.13, Android SDK 35 |
 | iOS | PWA | Safari: Share → Add to Home Screen; no native IPA |
 
-Download successful build artifacts from [Actions](https://github.com/Abdelbarakh/ZellijIdentity/actions/workflows/distribution.yml) or [Releases](https://github.com/Abdelbarakh/ZellijIdentity/releases). The release workflow publishes a prerelease only after every build succeeds, with SHA-256 checksums. No installer is claimed available before the workflow completes.
+Download successful build artifacts from [Actions](https://github.com/Abdelbarakh/ZellijIdentity/actions/workflows/distribution.yml). Each successful platform job uploads its package independently with an artifact digest. A separate public GitHub Release is not automatically published. No installer is claimed available before its build succeeds.
 
 ## Desktop from source
 ```bash
